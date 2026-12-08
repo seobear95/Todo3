@@ -1,11 +1,12 @@
 package com.example.todo3
 
-import io.realm.RealmObject
-import io.realm.annotations.PrimaryKey
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 
-open class TestModel : RealmObject() {
+@Entity(tableName = "test_model_table")
+data class TestModel(
     @PrimaryKey
-    var id: String? = ""
-    var date: String? = ""
+    var id: String = "",
+    var date: String? = "",
     var description: String? = ""
-}
+)

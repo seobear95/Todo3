@@ -28,9 +28,9 @@ class MainActivity : AppCompatActivity() {
 
         viewModel = ViewModelProvider(this)[MainViewModel::class.java]
 
-        viewModel.allTestModels.observe(this) {
-            Toast.makeText(this, "${it.size}", Toast.LENGTH_SHORT).show()
-            testModelAdapter.submitList(it)
+        viewModel.allTestModels.observe(this) { list ->
+            Toast.makeText(this, "${list.size}", Toast.LENGTH_SHORT).show()
+            testModelAdapter.submitList(list)
         }
 
         binding.btnInsert.setOnClickListener {
@@ -43,12 +43,10 @@ class MainActivity : AppCompatActivity() {
         testModelAdapter.setOnActionClickListener(object : OnActionClick {
             override fun onClickDelete(view: View, testModel: TestModel) {
                 deleteTestModel(testModel)
-                viewModel.selectAllTestModel()
             }
 
             override fun onClickUpdate(it: View?, testModel: TestModel) {
                 updateTestModel(testModel)
-                viewModel.selectAllTestModel()
             }
         })
 
@@ -60,6 +58,7 @@ class MainActivity : AppCompatActivity() {
         val dbinding = DialogInputBinding.inflate(dlayoutInflater)
         dbinding.edDialogTitle.setText(testModel.date)
         dbinding.edDialogDes.setText(testModel.description)
+
         val builder = AlertDialog.Builder(this)
         builder.setView(dbinding.root)
         builder.setTitle("update Test")
@@ -70,8 +69,7 @@ class MainActivity : AppCompatActivity() {
         dbinding.btnDialogUpdate.setOnClickListener {
             val title = dbinding.edDialogTitle.text.toString()
             val des = dbinding.edDialogDes.text.toString()
-            this.viewModel.updateTestModel(testModel.id.orEmpty(), title, des)
-            this.viewModel.selectAllTestModel()
+            this.viewModel.updateTestModel(testModel.id, title, des)
             Toast.makeText(this, "항목이 수정 되었습니다!", Toast.LENGTH_SHORT).show()
             updateDialog.dismiss()
         }
@@ -83,8 +81,7 @@ class MainActivity : AppCompatActivity() {
         builder.setMessage("선택된 항목을 정말 삭제 할지요?")
         builder.setIcon(R.drawable.baseline_delete_outline_24)
         builder.setPositiveButton("네") { d, _ ->
-            this.viewModel.deleteTestModel(testModel.id.orEmpty())
-            this.viewModel.selectAllTestModel()
+            this.viewModel.deleteTestModel(testModel.id)
             Toast.makeText(this, "항목이 삭제되었습니다!", Toast.LENGTH_SHORT).show()
             d.dismiss()
         }

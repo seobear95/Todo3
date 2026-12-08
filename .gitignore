@@ -1,4 +1,13 @@
-# Project exclude paths
-/.gradle/
-/app/build/
-/app/build/intermediates/javac/debug/classes/
+.gradle/
+local.properties
+.idea/
+*.iml
+
+/build/
+/captures/
+app/build/
+.externalNativeBuild/
+.cxx/
+
+*.apk
+*.aab

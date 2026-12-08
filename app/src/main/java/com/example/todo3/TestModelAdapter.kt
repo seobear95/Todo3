@@ -18,7 +18,7 @@ class TestModelAdapter : ListAdapter<TestModel, TestModelHolder>(MyDiffUtil) {
         }
 
         override fun areContentsTheSame(oldItem: TestModel, newItem: TestModel): Boolean {
-            return oldItem.date == newItem.date && oldItem.description == newItem.description
+            return oldItem == newItem
         }
     }
 

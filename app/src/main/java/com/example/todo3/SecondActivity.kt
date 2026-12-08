@@ -25,7 +25,7 @@ class SecondActivity : AppCompatActivity() {
         val initialDate = DateFormat.format("yyyy/MM/dd", currentTime).toString()
         binding.edTitle.setText(initialDate)
         val initialModel = viewModel.selectToDo(initialDate)
-        binding.edDescription.setText(initialModel?.description)
+        binding.edDescription.setText(initialModel?.description ?: "")
 
         binding.calendarView.setOnDateChangeListener { _, year, month, dayOfMonth ->
             calendar.set(Calendar.YEAR, year)
@@ -34,7 +34,7 @@ class SecondActivity : AppCompatActivity() {
             val selectedDate = DateFormat.format("yyyy/MM/dd", calendar.timeInMillis).toString()
             binding.edTitle.setText(selectedDate)
             val testModel = viewModel.selectToDo(selectedDate)
-            binding.edDescription.setText(testModel?.description)
+            binding.edDescription.setText(testModel?.description ?: "")
         }
 
         binding.btnInsert.setOnClickListener {
@@ -51,6 +51,5 @@ class SecondActivity : AppCompatActivity() {
         val des = binding.edDescription.text.toString()
         this.viewModel.addTestModel(title, des)
         Toast.makeText(this, "객체가 저장됨!", Toast.LENGTH_SHORT).show()
-        this.viewModel.selectAllTestModel()
     }
 }
